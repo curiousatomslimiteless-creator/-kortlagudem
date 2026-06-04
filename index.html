@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kortlagudem | Heritage Village Portal</title>
+    <!-- Google Fonts & Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9f0;
+            color: #2c2b28;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9dfce;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b87c4f;
+            border-radius: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #2c2b28;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f5b642, #e08e3a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            color: #f5b642;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #f9e6cf;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #f5b642;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 1.8rem;
+            color: #f9e6cf;
+            cursor: pointer;
+        }
+
+        /* Hero section : HIGHLIGHT VILLAGE NAME */
+        .hero {
+            background: linear-gradient(120deg, #2b2b26 0%, #3e3a32 100%), url('https://placehold.co/1600x600/efe3d2/5c4e3d?text=Kortlagudem+Greenery') no-repeat center center/cover;
+            background-blend-mode: overlay;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+        .hero-content h1 {
+            font-size: 4.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffd98c, #ffb347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #fef0df;
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+        .highlight-tag {
+            background: #e08e3acc;
+            backdrop-filter: blur(8px);
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            color: #fff3e4;
+            font-size: 1rem;
+        }
+
+        /* Section General */
+        .section {
+            padding: 4rem 2rem;
+            max-width: 1300px;
+            margin: auto;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            border-left: 8px solid #e08e3a;
+            padding-left: 1rem;
+            margin-bottom: 2rem;
+            color: #3b3227;
+        }
+
+        /* Media Grid (photos + videos) */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .media-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+        }
+        .media-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+        }
+        .media-preview {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            background: #e6ddcf;
+            display: block;
+        }
+        .video-preview {
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .media-info {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            font-weight: 500;
+            color: #5b4a36;
+            border-top: 1px solid #f0e3d4;
+        }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #bf7a4a;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .delete-btn:hover {
+            color: #c7372f;
+        }
+
+        /* Upload card (modern) */
+        .upload-card {
+            background: #fff7ed;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid #f3e3d0;
+        }
+        .upload-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1.5rem;
+            color: #61462e;
+        }
+        .upload-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .upload-btn {
+            background: #e9dbca;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .upload-btn-primary {
+            background: #e08e3a;
+            color: white;
+            box-shadow: 0 2px 8px rgba(224,142,58,0.3);
+        }
+        .upload-btn-primary:hover {
+            background: #c5762e;
+        }
+        input[type="file"] {
+            display: none;
+        }
+
+        /* Instagram Section highlight */
+        .instagram-section {
+            background: linear-gradient(145deg, #f3ecdf, #fff3e8);
+            border-radius: 50px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        .instagram-handle {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #2c2b28;
+            padding: 0.8rem 2rem;
+            border-radius: 80px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .instagram-handle i {
+            font-size: 2rem;
+            color: #e4405f;
+        }
+        .instagram-handle:hover {
+            background: #000;
+            transform: scale(1.02);
+        }
+
+        /* Empty State */
+        .empty-message {
+            background: #f6efE5;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 48px;
+            color: #8f7358;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #2c2b28;
+            color: #cdbc9f;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-icon {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .instagram-handle {
+                font-size: 1rem;
+                padding: 0.5rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">🌾 <span>KORTLAGUDEM</span> • gramam</div>
+    <div class="menu-icon" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#upload">Upload</a></li>
+        <li><a href="#instagram">Instagram</a></li>
+    </ul>
+</nav>
+
+<!-- Hero with HIGHLIGHT Village Name -->
+<section id="home">
+    <div class="hero">
+        <div class="hero-content">
+            <h1>✨ KORTLAGUDEM ✨</h1>
+            <p>Where traditions bloom & nature whispers stories — the heart of Telangana's rustic charm.</p>
+            <div class="highlight-tag"><i class="fas fa-map-marker-alt"></i> Kortlagudem • Village of Serenity & Tradition</div>
+        </div>
+    </div>
+</section>
+
+<main>
+    <!-- Gallery Section : videos + photos display -->
+    <div class="section" id="gallery">
+        <h2 class="section-title"><i class="fas fa-images"></i>  Village Moments</h2>
+        <div id="mediaContainer" class="media-grid">
+            <!-- dynamic media will be injected -->
+            <div class="empty-message" id="emptyGalleryMsg">
+                <i class="fas fa-camera-retro"></i> No memories yet. Be the first to upload photos/videos of Kortlagudem!
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Option Section : Like Pro Website -->
+    <div class="section" id="upload">
+        <div class="upload-card">
+            <div class="upload-title">
+                <i class="fas fa-cloud-upload-alt" style="color:#e08e3a;"></i> 
+                Share your Kortlagudem story
+            </div>
+            <p style="margin-bottom: 1.5rem; color: #654321;">Upload photos (JPG, PNG) or videos (MP4, MOV, WebM) — celebrate our village spirit.</p>
+            <div class="upload-buttons">
+                <label for="photoUpload" class="upload-btn"><i class="fas fa-image"></i> 📸 Choose Photo</label>
+                <input type="file" id="photoUpload" accept="image/jpeg,image/png,image/jpg">
+                
+                <label for="videoUpload" class="upload-btn"><i class="fas fa-video"></i> 🎥 Choose Video</label>
+                <input type="file" id="videoUpload" accept="video/mp4,video/quicktime,video/webm">
+                
+                <button id="demoUploadBtn" class="upload-btn upload-btn-primary"><i class="fas fa-leaf"></i> Add Sample Media</button>
+            </div>
+            <small style="display: block; margin-top: 0.5rem;"><i class="fas fa-database"></i> All uploads are stored locally in your browser (IndexedDB). Your village memories stay private & persistent.</small>
+        </div>
+    </div>
+
+    <!-- Instagram ID Highlight : kortlagudem_kgm_village (Updated with English context) -->
+    <div class="section" id="instagram">
+        <div class="instagram-section">
+            <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">📸 Follow Our Village Diary</h2>
+            <a href="https://www.instagram.com/kortlagudem_kgm_village" target="_blank" class="instagram-handle">
+                <i class="fab fa-instagram"></i> @kortlagudem_kgm_village
+            </a>
+            <p style="margin-top: 1.5rem; color: #5b4a36;">Tag your Kortlagudem memories, share the vibe, and connect with our roots. 🌿</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>🌱 Kortlagudem — Preserving heritage, embracing tomorrow  |  Gram Panchayat Digital Initiative</p>
+    <p style="margin-top: 0.5rem; font-size:0.8rem;"><i class="fas fa-heart" style="color:#e08e3a;"></i> Proud village community</p>
+</footer>
+
+<script>
+    // ---------- INDEXED DB Setup for persistent media storage ----------
+    const DB_NAME = "KortlagudemMediaDB";
+    const STORE_NAME = "village_media";
+    let db = null;
+
+    // Media array that will be synced with DB (holds objects with id, type, dataURL, timestamp)
+    let mediaItems = [];
+
+    // Helper: open IndexedDB
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, 1);
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+                db = request.result;
+                resolve(db);
+            };
+            request.onupgradeneeded = (event) => {
+                const dbRef = event.target.result;
+                if (!dbRef.objectStoreNames.contains(STORE_NAME)) {
+                    const store = dbRef.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+                    store.createIndex("type", "type", { unique: false });
+                }
+            };
+        });
+    }
+
+    // Load all media from IndexedDB
+    async function loadMediaFromDB() {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(STORE_NAME, "readonly");
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.getAll();
+            request.onsuccess = () => {
+                const items = request.result || [];
+                // sort by timestamp descending (newest first)
+                items.sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+                mediaItems = items;
+                resolve(items);
+            };
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    // Add a media object to DB (dataURL string, type: 'photo' or 'video')
+    async function addMediaToDB(type, dataURL) {
+        if (!db) await openDB();
+        const mediaObj = {
+            type: type,
+            dataURL: dataURL,
+            timestamp: Date.now()
+        };
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(STORE_NAME, "readwrite");
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.add(mediaObj);
+            request.onsuccess = () => {
+                mediaObj.id = request.result;
+                mediaItems.unshift(mediaObj); // add to front for newest first
+                resolve(mediaObj);
+            };
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    // Delete media by id
+    async function deleteMediaFromDB(id) {
+        if (!db) await openDB();
+        return new Promise((resolve, reject) => {
+            const transaction = db.transaction(STORE_NAME, "readwrite");
+            const store = transaction.objectStore(STORE_NAME);
+            const request = store.delete(id);
+            request.onsuccess = () => {
+                mediaItems = mediaItems.filter(item => item.id !== id);
+                resolve();
+            };
+            request.onerror = () => reject(request.error);
+        });
+    }
+
+    // Render the Gallery (photos & videos)
+    function renderGallery() {
+        const container = document.getElementById("mediaContainer");
+        if (!container) return;
+
+        if (mediaItems.length === 0) {
+            container.innerHTML = `<div class="empty-message"><i class="fas fa-tree"></i> No memories yet. Upload photos or videos of Kortlagudem! 🌄</div>`;
+            return;
+        }
+
+        container.innerHTML = "";
+        mediaItems.forEach(item => {
+            const card = document.createElement("div");
+            card.className = "media-card";
+            const isVideo = item.type === "video";
+            
+            let previewElement;
+            if (isVideo) {
+                previewElement = document.createElement("video");
+                previewElement.className = "media-preview video-preview";
+                previewElement.controls = true;
+                previewElement.src = item.dataURL;
+                previewElement.style.background = "#000";
+                previewElement.setAttribute("preload", "metadata");
+            } else {
+                previewElement = document.createElement("img");
+                previewElement.className = "media-preview";
+                previewElement.src = item.dataURL;
+                previewElement.alt = "Village photo";
+                previewElement.loading = "lazy";
+            }
+            
+            const infoDiv = document.createElement("div");
+            infoDiv.className = "media-info";
+            const typeLabel = document.createElement("span");
+            typeLabel.innerHTML = isVideo ? '<i class="fas fa-video"></i> Village Clip' : '<i class="fas fa-camera"></i> Village Snapshot';
+            const deleteBtn = document.createElement("button");
+            deleteBtn.className = "delete-btn";
+            deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+            deleteBtn.title = "Remove memory";
+            deleteBtn.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                if (confirm("Delete this memory from Kortlagudem gallery?")) {
+                    await deleteMediaFromDB(item.id);
+                    renderGallery();
+                }
+            });
+            infoDiv.appendChild(typeLabel);
+            infoDiv.appendChild(deleteBtn);
+            card.appendChild(previewElement);
+            card.appendChild(infoDiv);
+            container.appendChild(card);
+        });
+    }
+
+    // Convert file to base64 dataURL
+    function fileToDataURL(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // Handle file upload generic
+    async function handleFileUpload(file, type) {
+        if (!file) return;
+        // validate size (max 50MB for videos and 15MB for photos)
+        const maxSizePhoto = 15 * 1024 * 1024;
+        const maxSizeVideo = 50 * 1024 * 1024;
+        if (type === 'photo' && file.size > maxSizePhoto) {
+            alert("Photo size exceeds 15MB, please choose smaller image.");
+            return;
+        }
+        if (type === 'video' && file.size > maxSizeVideo) {
+            alert("Video size exceeds 50MB, please upload smaller clip.");
+            return;
+        }
+        try {
+            const dataURL = await fileToDataURL(file);
+            await addMediaToDB(type, dataURL);
+            renderGallery();
+            // Optional success message
+            const toastMsg = document.createElement("div");
+            toastMsg.innerText = `✨ ${type === 'photo' ? 'Photo' : 'Video'} added to Kortlagudem gallery! ✨`;
+            toastMsg.style.position = "fixed";
+            toastMsg.style.bottom = "20px";
+            toastMsg.style.right = "20px";
+            toastMsg.style.backgroundColor = "#2c2b28";
+            toastMsg.style.color = "#ffdd99";
+            toastMsg.style.padding = "12px 24px";
+            toastMsg.style.borderRadius = "50px";
+            toastMsg.style.zIndex = "9999";
+            toastMsg.style.fontWeight = "500";
+            document.body.appendChild(toastMsg);
+            setTimeout(() => toastMsg.remove(), 2500);
+        } catch(err) {
+            console.error(err);
+            alert("Upload failed, please try again.");
+        }
+    }
+
+    // Demo sample: adds beautiful example photos/videos that showcase village feel
+    async function addSampleMedia() {
+        // sample image dataURL (a beautiful placeholder image of rural landscape)
+        // Completely English friendly & village themed
+        const canvas = document.createElement("canvas");
+        canvas.width = 800;
+        canvas.height = 500;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f5e6d3";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#b87c4f";
+        ctx.font = "bold 36px 'Inter', cursive";
+        ctx.fillText("🌾 Kortlagudem Heritage 🌾", 160, 200);
+        ctx.font = "24px 'Inter'";
+        ctx.fillStyle = "#5c3e2b";
+        ctx.fillText("Where traditions meet tomorrow", 220, 300);
+        ctx.fillStyle = "#d9b382";
+        ctx.fillRect(0, 420, canvas.width, 80);
+        ctx.fillStyle = "#2c2b28";
+        ctx.font = "20px Inter";
+        ctx.fillText("Village Unity | Culture | Progress", 250, 480);
+        const samplePhotoData = canvas.toDataURL("image/png");
+        
+        const canvas2 = document.createElement("canvas");
+        canvas2.width = 800;
+        canvas2.height = 500;
+        const ctx2 = canvas2.getContext("2d");
+        ctx2.fillStyle = "#2f5e3a";
+        ctx2.fillRect(0, 0, canvas2.width, canvas2.height);
+        ctx2.fillStyle = "#f9e0a0";
+        ctx2.font = "bold 40px Inter";
+        ctx2.fillText("✨ Kortlagudem Lake ✨", 200, 220);
+        ctx2.font = "28px Inter";
+        ctx2.fillStyle = "#fff0c0";
+        ctx2.fillText("Harmony in Nature", 270, 340);
+        const samplePhotoData2 = canvas2.toDataURL("image/png");
+        
+        await addMediaToDB("photo", samplePhotoData);
+        await addMediaToDB("photo", samplePhotoData2);
+        
+        renderGallery();
+        alert("✅ Added 2 beautiful sample photos showcasing Kortlagudem! (You can also upload your real media)");
+    }
+
+    // Setup event listeners on DOM ready
+    async function init() {
+        await openDB();
+        await loadMediaFromDB();
+        renderGallery();
+        
+        // photo upload
+        const photoInput = document.getElementById("photoUpload");
+        const videoInput = document.getElementById("videoUpload");
+        const demoBtn = document.getElementById("demoUploadBtn");
+        
+        photoInput.addEventListener("change", (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleFileUpload(e.target.files[0], "photo");
+                photoInput.value = ""; // allow re-upload same file
+            }
+        });
+        
+        videoInput.addEventListener("change", (e) => {
+            if (e.target.files && e.target.files[0]) {
+                handleFileUpload(e.target.files[0], "video");
+                videoInput.value = "";
+            }
+        });
+        
+        demoBtn.addEventListener("click", addSampleMedia);
+        
+        // Mobile menu toggle
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+        menuToggle.addEventListener("click", () => {
+            if (navLinks.style.display === "flex") {
+                navLinks.style.display = "none";
+            } else {
+                navLinks.style.display = "flex";
+                navLinks.style.flexDirection = "column";
+                navLinks.style.position = "absolute";
+                navLinks.style.top = "70px";
+                navLinks.style.left = "0";
+                navLinks.style.width = "100%";
+                navLinks.style.backgroundColor = "#2c2b28";
+                navLinks.style.padding = "1.5rem";
+                navLinks.style.gap = "1rem";
+                navLinks.style.zIndex = "999";
+            }
+        });
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 800) {
+                navLinks.style.display = "flex";
+                navLinks.style.flexDirection = "row";
+                navLinks.style.position = "relative";
+                navLinks.style.top = "auto";
+                navLinks.style.width = "auto";
+                navLinks.style.backgroundColor = "transparent";
+                navLinks.style.padding = "0";
+            } else if (navLinks.style.display !== "none" && window.innerWidth <= 800) {
+                // keep as is but ensure if open it's column
+                if (navLinks.style.display === "flex") {
+                    navLinks.style.flexDirection = "column";
+                    navLinks.style.position = "absolute";
+                    navLinks.style.backgroundColor = "#2c2b28";
+                    navLinks.style.width = "100%";
+                    navLinks.style.left = "0";
+                    navLinks.style.top = "70px";
+                }
+            }
+        });
+    }
+    
+    init();
+</script>
+</body>
+</html>
